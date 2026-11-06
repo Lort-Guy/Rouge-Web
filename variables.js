@@ -6,4 +6,4 @@ var enemyHealth = 4; // player gives 2 hits to kill
 var bossDmg = 5; // one shot's player 
 var bossHealth = 8; // double enemy health
 var playerSpeed = 100;
-export playerDmg playerLives enemyHealth enemyDmg bossHealth bossDmg playerSpeed;
+export { playerDmg, playerLives, playerSpeed, enemyHealth, enemyDmg, bossHealth, bossDmg };
