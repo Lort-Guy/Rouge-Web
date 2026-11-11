@@ -2,20 +2,25 @@
 "use strict";
 // import { playerDmg, playerLives, playerSpeed, enemyHealth, enemyDmg, bossHealth, bossDmg } from 'variables.js';
 
+
 window.addEventListener("load", function(){
+    const mainMenu = new fabric.Canvas("canvas");
     createMainMenu();
 });
 
+function resizeCanvas(canvName, heightPerc, widthPerc) {
+    canvName.setdimensions{
+        width = window.innerWidth * (widthPerc / 100);
+        height = window.innerHeight * (heightPerc / 100);
+    }
+};
+
+
 function createMainMenu() {
-    const mainMenu = document.createElement("canvas");
-    mainMenu.width = window.innerWidth / 3;
-    mainMenu.height = window.innerHeight / 3;
-    document.body.appendChild(mainMenu);
-    mainMenu.style.position = "absolute";
-    mainMenu.style.left = "20%";
-    mainMenu.style.top = " 20%";
-    mainMenu.style.border= "2px ridge black";
-    const ctx = mainMenu.getContext("2d");
-    ctx.fillStyle = "black";
-    ctx.fillRect(mainMenu.width / 12, mainMenu.height / 1.5, mainMenu.width / 4, mainMenu.height / 4);
+    mainMenu.add (new fabricRect({
+        top = 50;
+        left = 50;
+        
+    }));
+    
 };
