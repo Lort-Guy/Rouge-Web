@@ -2,3 +2,8 @@ p {
 	background-color: yellow;
 	color: blue;
 }
+#mainMenu {
+	outline: 5px ridge blue;
+	display: block;
+	opacity: 0;
+}
