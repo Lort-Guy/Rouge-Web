@@ -2,6 +2,6 @@
     "chat.agent.collapseCompletedResponses": true,
     "chat.checkpoints.showFileChanges": true,
     "chat.agent.sandbox.retryWithAllowNetworkRequests": false,
-    "editor.fontSize": 20,
+    "editor.fontSize": 18,
     "editor.fontFamily": "Simply Rounded, Regular"
 }
