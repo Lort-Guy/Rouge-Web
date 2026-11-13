@@ -1,42 +1,19 @@
 // Javascript File Start
 "use strict";
-// import { playerDmg, playerLives, playerSpeed, enemyHealth, enemyDmg, bossHealth, bossDmg } from 'variables.js';
-//function resizeCanvas(canvName, heightPerc, widthPerc) {             ---------STILL IN TESTING---------
-//    canvName.setDimensions({
-//        width: window.innerWidth * (widthPerc / 100),
-//        height: window.innerHeight * (heightPerc / 100)
-//    });
-//    canvName.requestRenderAll();
-//};
-
-
-//function createMainMenu(menu) {
-    
-//    menu.add (new fabric.Rect({
-//        top: menu.getHeight() * 2 + 50,
-//        left: menu.getWidth() / 4,
-//        width: menu.getWidth() / 2 - 50,
-//        height: menu.getHeight() / 2 ,
-//        fill: "black",
-//        stroke: "blue",
-//        strokeWidth: 2,
-//        rx: 5,
-//        ry: 5,
-//        selectable: false,
-//        hoverCursor: "pointer"
-//    }));
-//    menu.stroke = " 2px solid blue";
-//};
 
 var keys = {};
 const gameCanvas = document.getElementById("gameCanvas");
-const gameCtx = gameCanvas.getContext("2d"); // saying cannot read property of null getContext. try fix pls
-
-// FIX THIS --------------------------------------------------------------------------------------------------------------------------- Must get the canvas and context outside the load event listener 
+const gameCtx = gameCanvas.getContext("2d");
 
 var playerPos = {x: 0, y: 0};
 var playerWidth = gameCanvas.width / 20;
 var playerHeight = gameCanvas.height / 20;
+var enemyPos = {x: 0, y: 0};
+var enemyWidth = playerWidth;
+var enemyHeight = playerHeight;
+var player = {playerPos,playerWidth,playerHeight,playerVelX: 10,playerVelY: 10};
+var enemy = {enemyPos,enemyWidth,enemyHeight,enemyVelX: 5,enemyVelY: 5};
+
 
 function drawGameCanvas(gameCtx) {
     gameCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
@@ -75,21 +52,21 @@ function isKeyPressed(key) {
     return !!keys[key];
 }
 
-function updatePlayerPosition(gameCanvas, playerWidth, playerHeight, playerPos) {
+function updatePlayerPosition(gameCanvas, playerWidth, playerHeight, player) {
     if (isKeyPressed("w")) {
-        playerPos.y -= 10;
+        player.playerPos.y -= player.playerVelY;
     } 
     if (isKeyPressed("s")) {
-        playerPos.y += 10;
+        player.playerPos.y += player.playerVelY;
     } 
     if (isKeyPressed("a")) {
-        playerPos.x -= 10;
+        player.playerPos.x -= player.playerVelX;
     } 
     if (isKeyPressed("d")) {
-        playerPos.x += 10;
+        player.playerPos.x += player.playerVelX;
     } 
-    playerPos.x = Math.max(0, Math.min(gameCanvas.width - playerWidth, playerPos.x));
-    playerPos.y = Math.max(0, Math.min(gameCanvas.height - playerHeight, playerPos.y));
+    player.playerPos.x = Math.max(0, Math.min(gameCanvas.width - playerWidth, player.playerPos.x));
+    player.playerPos.y = Math.max(0, Math.min(gameCanvas.height - playerHeight, player.playerPos.y));
     
 }
 
@@ -98,8 +75,8 @@ function drawGame() {
     const gameCtx = gameCanvas.getContext("2d");
     
     drawGameCanvas(gameCtx);
-    drawPlayer(gameCtx, playerPos, playerWidth, playerHeight);
-    updatePlayerPosition(gameCanvas, playerWidth, playerHeight, playerPos);
+    drawPlayer(gameCtx, playerPos, player.playerWidth, player.playerHeight);
+    updatePlayerPosition(gameCanvas, player.playerWidth, player.playerHeight, player);
     requestAnimationFrame(drawGame);
 }
 
