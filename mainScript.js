@@ -75,7 +75,7 @@ function updatePlayerPosition(gameCanvas, playerWidth, playerHeight, player) {
     
 }
 
-var level = 1;
+var level = 2;
 
 function drawGame() {
     const gameCanvas = document.getElementById("gameCanvas");
