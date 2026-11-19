@@ -4,8 +4,12 @@
 import variables from "./variables.js";
 
 var keys = {};
+const tileCanvas = document.getElementById("tileCanvas");
+const tileCtx = tileCanvas.getContext("2d");
 const gameCanvas = document.getElementById("gameCanvas");
 const gameCtx = gameCanvas.getContext("2d");
+const tileMargin = 50;
+
 
 var player = variables.player;
 var enemy = variables.enemy;
@@ -14,14 +18,27 @@ var canvasTiles = variables.canvasTiles;
 
 function drawGameCanvas(gameCtx) {
     gameCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
-    gameCanvas.style.border = "5px solid red";
+   
+    gameCanvas.style.backgroundColor = "transparent";
     gameCanvas.style.position = "absolute";
    gameCanvas.style.top = "50%";
    gameCanvas.style.left = "50%";
    gameCanvas.style.transform = "translate(-50%, -50%)";
-    gameCanvas.width = window.innerWidth/1.25;
-    gameCanvas.height = window.innerHeight/1.25;
+    gameCanvas.width = window.innerWidth/1.5;
+    gameCanvas.height = window.innerHeight/1.5;
     
+}
+
+function drawTileCanvas(tileCtx) {
+    tileCtx.clearRect(0, 0, tileCanvas.width, tileCanvas.height);
+    tileCanvas.style.border = "5px solid blue";
+    tileCanvas.style.position = "absolute";
+    tileCanvas.style.top = "50%";
+    tileCanvas.style.left = "50%";
+    tileCanvas.style.transform = "translate(-50%, -50%)";
+    tileCanvas.width = window.innerWidth / 1.5;
+    tileCanvas.height = window.innerHeight / 1.5;
+    tileCtx.save();
 }
 
 function drawPlayer(gameCtx, playerPos, playerWidth, playerHeight) {
@@ -35,13 +52,13 @@ function drawPlayer(gameCtx, playerPos, playerWidth, playerHeight) {
 
 
 window.addEventListener("load", function(){
+    
     drawGameCanvas(gameCtx);
+    drawTileCanvas(tileCtx);
+    
+   
+// draw player
     drawPlayer(gameCtx, player.playerPos, player.playerWidth, player.playerHeight);
-    // draw canvas tiles
-    canvasTiles.forEach(function(tile) {
-        gameCtx.fillStyle = "lightgray";
-        gameCtx.fillRect(tile.x, tile.y, tile.width, tile.height);
-    });
 });
 
 
@@ -75,20 +92,44 @@ function updatePlayerPosition(gameCanvas, playerWidth, playerHeight, player) {
     
 }
 
-var level = 2;
+
+
+
+var level = 15;
 
 function drawGame() {
     const gameCanvas = document.getElementById("gameCanvas");
     const gameCtx = gameCanvas.getContext("2d");
-    
+    const tileCanvas = document.getElementById("tileCanvas");
+    const tileCtx = tileCanvas.getContext("2d");
+    const tileInnerWidth = tileCanvas.width - tileMargin * 2;
+    const tileInnerHeight = tileCanvas.height - tileMargin * 2;
+    const rows = 4;
+    const cols = 4;
+    const tileWidth = tileInnerWidth / cols;
+    const tileHeight = tileInnerHeight / rows;
+
     drawGameCanvas(gameCtx);
+    drawTileCanvas(tileCtx);    
+    tileCtx.translate(tileMargin, tileMargin);
+    
     // draw canvas tiles
     for (let i = 0; i < level + 1; i++) {
         const tile = canvasTiles[i];
-        gameCtx.fillStyle = "lightgray";
-        gameCtx.fillRect(tile.x * gameCanvas.width / 2.75 + gameCanvas.width/ 20, tile.y * gameCanvas.height / 2.75  + gameCanvas.height/ 100, tile.width, tile.height);
+        tileCtx.fillStyle = tile.color.color;
+        tileCtx.fillRect(tile.x * tileWidth , tile.y * tileHeight, tileWidth - 50, tileHeight - 30);
+        tileCtx.fillStyle = "lightgray";
+        tileCtx.strokeStyle = "black";
+        tileCtx.font = "16px Arial";
+        tileCtx.textAlign = "center";
+        tileCtx.textBaseline = "center";
+        tileCtx.lineWidth = ;
+        tileCtx.strokeText(tile.color.colorname, tile.x * tileWidth + tileWidth / 2, tile.y * tileHeight + 20);
+        tileCtx.fillText(tile.color.colorname, tile.x * tileWidth + tileWidth / 2, tile.y * tileHeight + 20);
         
     }
+
+   
     drawPlayer(gameCtx, player.playerPos, player.playerWidth, player.playerHeight);
     updatePlayerPosition(gameCanvas, player.playerWidth, player.playerHeight, player);
     requestAnimationFrame(drawGame);
