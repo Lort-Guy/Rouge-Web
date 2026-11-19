@@ -36,56 +36,23 @@ var player = {playerPos, playerWidth, playerHeight, playerVelX, playerVelY, play
 var enemy = {enemyPos, enemyWidth, enemyHeight, enemyVelX, enemyVelY, enemyDmg, enemyHealth};
 var boss = {bossPos, bossWidth, bossHeight, bossDmg, bossHealth, bossVelX, bossVelY};
 
-const colors = [
-    {color: "#FF2B00", colorname: "red"},
-    {color: "#FFB82B", colorname: "orange"},
-    {color: "#FFFB2B", colorname: "yellow"},
-    {color: "#00FF15", colorname: "green"},
-    {color: "#00FFAA", colorname: "seafoam"},
-    {color: "#0055FF", colorname: "blue"},
-    {color: "#AA00FF", colorname: "purple"},
-    {color: "#FF00AA", colorname: "pink"},
-    {color: "#7e7e7e", colorname: "gray"},
-    {color: "#000000", colorname: "black"}
-];
-
-
-// Create canvas tiles colors
-function randColor() {
-    var randomColor = colors[Math.floor(Math.random() * colors.length)];
-
-    
-    
-
-
-
-    return randomColor;
-}
-
 
 // Create canvas tiles
 var canvasTiles = [
-    {x: 0, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 1, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 0, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 1, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 2, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 2, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 2, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 1, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 0, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 0, y: 3, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 1, y: 3, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 2, y: 3, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 3, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 3, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 3, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 3, y: 3, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()}
+    {x: 0, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4},
+    {x: 1, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4},
+    { x: 0, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4 },
+    {x: 1, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4 },
+    {x: 2, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4 },
+    {x: 2, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4 },
+    {x: 2, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4 },
+    {x: 1, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4 },
+    {x: 0, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4 },
    
 ];
 
 
 
 // Export variables
-var variables = { player, enemy, boss, canvasTiles, colors , randColor};
+var variables = { player, enemy, boss, canvasTiles };
 export default variables;
