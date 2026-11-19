@@ -39,15 +39,15 @@ var boss = {bossPos, bossWidth, bossHeight, bossDmg, bossHealth, bossVelX, bossV
 
 // Create canvas tiles
 var canvasTiles = [
-    {x: 0, y: 0, width: gameCanvas.width / 2.75, height: gameCanvas.height / 2.75},
-    {x: 1, y: 0, width: gameCanvas.width / 2.75, height: gameCanvas.height / 2.75},
-    { x: 0, y: 1, width: gameCanvas.width / 2.75, height: gameCanvas.height / 2.75 },
-    {x: 1, y: 1, width: gameCanvas.width / 2.75, height: gameCanvas.height / 2.75 },
-    {x: 2, y: 0, width: gameCanvas.width / 2.75, height: gameCanvas.height / 2.75 },
-    {x: 2, y: 1, width: gameCanvas.width / 2.75, height: gameCanvas.height / 2.75 },
-    {x: 2, y: 2, width: gameCanvas.width / 2.75, height: gameCanvas.height / 2.75 },
-    {x: 1, y: 2, width: gameCanvas.width / 2.75, height: gameCanvas.height / 2.75 },
-    {x: 0, y: 2, width: gameCanvas.width / 2.75, height: gameCanvas.height / 2.75 }
+    {x: 0, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4},
+    {x: 1, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4},
+    { x: 0, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4 },
+    {x: 1, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4 },
+    {x: 2, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4 },
+    {x: 2, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4 },
+    {x: 2, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4 },
+    {x: 1, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4 },
+    {x: 0, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4 },
    
 ];
 
