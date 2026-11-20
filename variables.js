@@ -51,8 +51,8 @@ const colors = [
 
 
 // Create canvas tiles colors
-function randColor() {
-    var randomColor = colors[Math.floor(Math.random() * colors.length)];
+function randColor(colorList) {
+    var randomColor = colorList[Math.floor(Math.random() * colorList.length)];
 
     
     
@@ -65,22 +65,22 @@ function randColor() {
 
 // Create canvas tiles
 var canvasTiles = [
-    {x: 0, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 1, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 0, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 1, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 2, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 2, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 2, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 1, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 0, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 0, y: 3, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 1, y: 3, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 2, y: 3, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 3, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 3, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 3, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()},
-    {x: 3, y: 3, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor()}
+    {x: 0, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)},
+    {x: 1, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)},
+    {x: 0, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)},
+    {x: 1, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)},
+    {x: 2, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)},
+    {x: 2, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)},
+    {x: 2, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)},
+    {x: 1, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)},
+    {x: 0, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)},
+    {x: 0, y: 3, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)},
+    {x: 1, y: 3, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)},
+    {x: 2, y: 3, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)},
+    {x: 3, y: 0, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)},
+    {x: 3, y: 1, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)},
+    {x: 3, y: 2, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)},
+    {x: 3, y: 3, width: gameCanvas.width / 4, height: gameCanvas.height / 4, color: randColor(colors)}
    
 ];
 

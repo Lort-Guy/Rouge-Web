@@ -96,10 +96,9 @@ function updatePlayerPosition(gameCanvas, playerWidth, playerHeight, player) {
 
 
 var level = 15;
+var tilesVisible = [];
 
-function drawGame() {
-    const gameCanvas = document.getElementById("gameCanvas");
-    const gameCtx = gameCanvas.getContext("2d");
+function drawTiles() {
     const tileCanvas = document.getElementById("tileCanvas");
     const tileCtx = tileCanvas.getContext("2d");
     const tileInnerWidth = tileCanvas.width - tileMargin * 2;
@@ -108,9 +107,8 @@ function drawGame() {
     const cols = 4;
     const tileWidth = tileInnerWidth / cols;
     const tileHeight = tileInnerHeight / rows;
-
-    drawGameCanvas(gameCtx);
-    drawTileCanvas(tileCtx);    
+    
+    drawTileCanvas(tileCtx);
     tileCtx.translate(tileMargin, tileMargin);
     
     // draw canvas tiles
@@ -118,16 +116,29 @@ function drawGame() {
         const tile = canvasTiles[i];
         tileCtx.fillStyle = tile.color.color;
         tileCtx.fillRect(tile.x * tileWidth , tile.y * tileHeight, tileWidth - 50, tileHeight - 30);
-        tileCtx.fillStyle = "lightgray";
+        tileCtx.fillStyle = "white";
         tileCtx.strokeStyle = "black";
         tileCtx.font = "16px Arial";
         tileCtx.textAlign = "center";
         tileCtx.textBaseline = "center";
-        tileCtx.lineWidth = 3;
-        tileCtx.strokeText(tile.color.colorname, tile.x * tileWidth + tileWidth / 2, tile.y * tileHeight + 20);
-        tileCtx.fillText(tile.color.colorname, tile.x * tileWidth + tileWidth / 2, tile.y * tileHeight + 20);
-        
+        tileCtx.lineWidth = 1;
+        tileCtx.strokeText(tile.color.colorname.toUpperCase(), tile.x * tileWidth + tileWidth / 2, tile.y * tileHeight + 20);
+        tileCtx.fillText(tile.color.colorname.toUpperCase(), tile.x * tileWidth + tileWidth / 2, tile.y * tileHeight + 20);
+        tilesVisible[i] = tile.color.colorname;
     }
+    playerColor = tilesVisible[Math.random]//set thing here, create player color var.
+};
+
+
+function drawGame() {
+    const gameCanvas = document.getElementById("gameCanvas");
+    const gameCtx = gameCanvas.getContext("2d");
+    
+
+    drawGameCanvas(gameCtx);
+    drawTiles();
+    
+    
 
    
     drawPlayer(gameCtx, player.playerPos, player.playerWidth, player.playerHeight);
