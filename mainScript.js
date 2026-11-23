@@ -20,9 +20,9 @@ function drawGameCanvas(gameCtx) {
    
     gameCanvas.style.backgroundColor = "transparent";
     gameCanvas.style.position = "absolute";
-   gameCanvas.style.top = "50%";
-   gameCanvas.style.left = "50%";
-   gameCanvas.style.transform = "translate(-50%, -50%)";
+    gameCanvas.style.top = "50%";
+    gameCanvas.style.left = "50%";
+    gameCanvas.style.transform = "translate(-50%, -50%)";
     gameCanvas.width = window.innerWidth/1.5;
     gameCanvas.height = window.innerHeight/1.5;
     
@@ -125,6 +125,7 @@ window.addEventListener("load", function () {
 
 document.addEventListener("keydown", function(event) {
     keys[event.key] = true;
+    // add another array for up down left and right.
 });
 
 document.addEventListener("keyup", function(event) {
