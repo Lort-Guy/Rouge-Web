@@ -4,6 +4,7 @@
 import variables from "./variables.js";
 
 var keys = {};
+
 const tileCanvas = document.getElementById("tileCanvas");
 const tileCtx = tileCanvas.getContext("2d");
 const gameCanvas = document.getElementById("gameCanvas");
@@ -71,7 +72,7 @@ function drawTiles() {
         tileCtx.fillText(tile.color.colorname.toUpperCase(), tile.x * tileWidth + tileWidth / 2, tile.y * tileHeight + 20);
         tilesVisible[i] = tile.color.color;
     }
-    return tilesVisible; //fix this to return the visible tiles so that the player color can be set to a random color from the visible tiles.
+    return tilesVisible; 
 };
 
 
@@ -121,11 +122,11 @@ window.addEventListener("load", function () {
 
 
 
-
+// important key presses for registering keys properly.
 
 document.addEventListener("keydown", function(event) {
     keys[event.key] = true;
-    // add another array for up down left and right.
+    
 });
 
 document.addEventListener("keyup", function(event) {
@@ -136,17 +137,64 @@ function isKeyPressed(key) {
     return !!keys[key];
 }
 
+// functions for multiple keys ---- I know you wanted to use arrow keys as well so I'll be nice ----
+function goingUp() {
+    if (keys["w"]) {
+        return true;
+    }
+    else if (keys["ArrowUp"]) {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+function goingDown(){
+    if (keys["s"]){
+        return true;
+    }
+    else if (keys["ArrowDown"]){
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+function goingLeft(){
+    if (keys["a"]){
+        return true;
+    }
+    else if (keys["ArrowLeft"]){
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+function goingRight(){
+    if (keys["d"]) {
+        return true;
+    }
+    else if (keys["ArrowRight"]) {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+
+
 function updatePlayerPosition(gameCanvas, playerWidth, playerHeight, player) {
-    if (isKeyPressed("w")) {
+    if (goingUp()) {
         player.playerPos.y -= player.playerVelY;
     } 
-    if (isKeyPressed("s")) {
+    if (goingDown()) {
         player.playerPos.y += player.playerVelY;
     } 
-    if (isKeyPressed("a")) {
+    if (goingLeft()) {
         player.playerPos.x -= player.playerVelX;
     } 
-    if (isKeyPressed("d")) {
+    if (goingRight()) {
         player.playerPos.x += player.playerVelX;
     } 
     player.playerPos.x = Math.max(0, Math.min(gameCanvas.width - playerWidth, player.playerPos.x));
