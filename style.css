@@ -1,12 +1,44 @@
 p {
-	background-color: yellow;
+	
 	color: blue;
 }
-#mainMenu {
+#startMenu {
 	outline: 5px ridge blue;
 	display: block;
-	opacity: 0;
+	opacity: 100;
+	margin-bottom:auto;
+	
 }
+#startMenu > h1 {
+	margin-top: 10px;
+	
+}
+
+#startMenu > * {
+	margin-bottom: auto;
+	margin-left: 10px;
+	margin-right: 10px;
+	
+}
+
+#nextBoardButton {
+	padding: 10px;
+	margin-top:50px;
+	margin-left: 40px;
+	outline: 4px ridge black;
+	transform: scale(1.5,1.5);
+}
+
+#startButton {
+	padding: 10px;
+	transform:scale(1.5,1.5);
+	translate: 1900% -150%;
+}
+
 body {
 	background-color: rgb(255, 255, 245);
+}
+
+#timer {
+	translate: 88% -130%;
 }

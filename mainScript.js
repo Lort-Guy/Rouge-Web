@@ -21,7 +21,7 @@ function drawGameCanvas(gameCtx) {
    
     gameCanvas.style.backgroundColor = "transparent";
     gameCanvas.style.position = "absolute";
-    gameCanvas.style.top = "50%";
+    gameCanvas.style.top = "75%";
     gameCanvas.style.left = "50%";
     gameCanvas.style.transform = "translate(-50%, -50%)";
     gameCanvas.width = window.innerWidth/1.5;
@@ -33,7 +33,7 @@ function drawTileCanvas(tileCtx) {
     tileCtx.clearRect(0, 0, tileCanvas.width, tileCanvas.height);
     tileCanvas.style.border = "5px solid blue";
     tileCanvas.style.position = "absolute";
-    tileCanvas.style.top = "50%";
+    tileCanvas.style.top = "75%";
     tileCanvas.style.left = "50%";
     tileCanvas.style.transform = "translate(-50%, -50%)";
     tileCanvas.width = window.innerWidth / 1.5;
