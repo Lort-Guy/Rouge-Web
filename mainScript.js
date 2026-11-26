@@ -19,6 +19,8 @@ var gameStart = false;
 var gameComplete = false;
 var timer = 10;
 const timerText = document.getElementById("timer");
+// CREATE SCORE VARIABLE.
+// CREATE REFERENCE TO SCORE TEXT FROM INDEX.
 
 // declares the player
 var player = variables.player;
@@ -51,6 +53,7 @@ nextBoardButton.addEventListener("click", function(){
 
 // Start button 
 startButton.addEventListener("click", function(){
+    timerText.textContent = timer;
     gameStart = true; // sets a start variable true to later set the movement locked or unlocked based on this.
     startButton.setAttribute("disabled", "true") // disabled the start button after pressing it, so it can't get glitched out.
     timerStart(); // starts the timer function above.
