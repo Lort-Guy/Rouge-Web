@@ -17,6 +17,7 @@ var gameComplete = false;
 var timer = 10;
 const timerText = document.getElementById("timer");
 
+
 // Timer Function
 function timerStart() {
     const intervalTimer = setInterval(() => {
@@ -39,9 +40,12 @@ startButton.addEventListener("click", function(){
     gameStart = true; // sets a start variable true to later set the movement locked or unlocked based on this.
     startButton.setAttribute("disabled", "true") // disabled the start button after pressing it, so it can't get glitched out.
     timerStart(); // starts the timer function above.
+    randomizeTileColors();
 });
 
-
+function randColor(colors) {
+   return variables.randColor(colors);
+}
 
 
 var player = variables.player;
@@ -107,7 +111,13 @@ function drawTiles() {
     return tilesVisible; 
 };
 
+function randomizeTileColors() {
+  canvasTiles.forEach(tile => {
+    tile.color = randColor(variables.colors);
+  });
 
+  drawTiles(); // redraws the tiles to another color, also redraws the player to another color as well.
+}
 
 
 function drawGame() {
