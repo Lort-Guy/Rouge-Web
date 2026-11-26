@@ -1,5 +1,7 @@
 "use strict";
 const gameCanvas = document.getElementById("gameCanvas");
+const startButton = document.getElementById("startButton");
+const nextBoardButton = document.getElementById("nextBoardButton");
 
 // Player Variables
 var playerPos = {x: gameCanvas.width / 2 , y: gameCanvas.height / 2 };
@@ -69,5 +71,5 @@ var canvasTiles = [
 
 
 // Export variables
-var variables = { player, canvasTiles, colors , randColor};
+var variables = { player, canvasTiles, colors , randColor, startButton, nextBoardButton};
 export default variables;

@@ -10,6 +10,21 @@ const tileCtx = tileCanvas.getContext("2d");
 const gameCanvas = document.getElementById("gameCanvas");
 const gameCtx = gameCanvas.getContext("2d");
 const tileMargin = 50;
+const startButton = variables.startButton;
+const nextBoardButton = variables.nextBoardButton;
+var gameStart = false;
+var gameComplete = false;
+var timer = 60;
+const timerText = document.getElementById("timer");
+
+
+// Start button 
+startButton.addEventListener("click", function(){
+    gameStart = true;
+    startButton.setAttribute("disabled", "true")
+})
+
+
 
 
 var player = variables.player;
@@ -185,21 +200,22 @@ function goingRight(){
 
 
 function updatePlayerPosition(gameCanvas, playerWidth, playerHeight, player) {
-    if (goingUp()) {
-        player.playerPos.y -= player.playerVelY;
-    } 
-    if (goingDown()) {
-        player.playerPos.y += player.playerVelY;
-    } 
-    if (goingLeft()) {
-        player.playerPos.x -= player.playerVelX;
-    } 
-    if (goingRight()) {
-        player.playerPos.x += player.playerVelX;
-    } 
-    player.playerPos.x = Math.max(0, Math.min(gameCanvas.width - playerWidth, player.playerPos.x));
-    player.playerPos.y = Math.max(0, Math.min(gameCanvas.height - playerHeight, player.playerPos.y));
-    
+    if (gameStart && !gameComplete) {
+        if (goingUp()) {
+            player.playerPos.y -= player.playerVelY;
+        } 
+        if (goingDown()) {
+            player.playerPos.y += player.playerVelY;
+        } 
+        if (goingLeft()) {
+            player.playerPos.x -= player.playerVelX;
+        } 
+        if (goingRight()) {
+            player.playerPos.x += player.playerVelX;
+        } 
+        player.playerPos.x = Math.max(0, Math.min(gameCanvas.width - playerWidth, player.playerPos.x));
+        player.playerPos.y = Math.max(0, Math.min(gameCanvas.height - playerHeight, player.playerPos.y));
+    }
 }
 
 
