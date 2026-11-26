@@ -14,15 +14,32 @@ const startButton = variables.startButton;
 const nextBoardButton = variables.nextBoardButton;
 var gameStart = false;
 var gameComplete = false;
-var timer = 60;
+var timer = 10;
 const timerText = document.getElementById("timer");
+
+// Timer Function
+function timerStart() {
+    const intervalTimer = setInterval(() => {
+        timer -= 1;
+        timerText.textContent = timer;
+
+        if (timer == 0) {
+            clearInterval(intervalTimer);
+            gameComplete = true;
+            alert("TIMER IS UP!! YOU FAILED, TRY AGAIN!");
+        }
+    }, 1000);
+};
+
+
 
 
 // Start button 
 startButton.addEventListener("click", function(){
-    gameStart = true;
-    startButton.setAttribute("disabled", "true")
-})
+    gameStart = true; // sets a start variable true to later set the movement locked or unlocked based on this.
+    startButton.setAttribute("disabled", "true") // disabled the start button after pressing it, so it can't get glitched out.
+    timerStart(); // starts the timer function above.
+});
 
 
 
