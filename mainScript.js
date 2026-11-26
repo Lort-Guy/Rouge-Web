@@ -1,10 +1,13 @@
 // Javascript File Start
 "use strict";
 
+// importing variables that I didn't want to put all in one file.
 import variables from "./variables.js";
 
+// creates an array for key stroke storage.
 var keys = {};
 
+// creates important in-file variables for easy access/ editing.
 const tileCanvas = document.getElementById("tileCanvas");
 const tileCtx = tileCanvas.getContext("2d");
 const gameCanvas = document.getElementById("gameCanvas");
@@ -16,6 +19,11 @@ var gameStart = false;
 var gameComplete = false;
 var timer = 10;
 const timerText = document.getElementById("timer");
+
+// declares the player
+var player = variables.player;
+// declares the canvas tiles 
+var canvasTiles = variables.canvasTiles;
 
 
 // Timer Function
@@ -32,7 +40,13 @@ function timerStart() {
     }, 1000);
 };
 
-
+// next board button
+nextBoardButton.addEventListener("click", function(){
+    randomizeTileColors(); // re-randomizes the tiles to be a different color.
+    timer = 10; // resets the timer before restarting the timer function.
+    timerStart();
+    gameComplete = false; // sets the game completion state to false so the player can move again.
+});
 
 
 // Start button 
@@ -43,16 +57,14 @@ startButton.addEventListener("click", function(){
     randomizeTileColors();
 });
 
+// creating a local function for the randcolors from Variables.js
 function randColor(colors) {
    return variables.randColor(colors);
 }
 
 
-var player = variables.player;
 
-var canvasTiles = variables.canvasTiles;
-
-function drawGameCanvas(gameCtx) {
+function drawGameCanvas(gameCtx) { // draws the game/ player canvas on screen for less memory usage.
     gameCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
    
     gameCanvas.style.backgroundColor = "transparent";
@@ -65,7 +77,7 @@ function drawGameCanvas(gameCtx) {
     
 }
 
-function drawTileCanvas(tileCtx) {
+function drawTileCanvas(tileCtx) { // draws the tile canvas on screen.
     tileCtx.clearRect(0, 0, tileCanvas.width, tileCanvas.height);
     tileCanvas.style.border = "5px solid blue";
     tileCanvas.style.position = "absolute";
@@ -77,8 +89,8 @@ function drawTileCanvas(tileCtx) {
     tileCtx.save();
 }
 
-var level = 15;
-var tilesVisible = [];
+var level = 15; // for later use maybe after this project is fully functional.
+var tilesVisible = []; // array for the colors of visible tiles.
 
 function drawTiles() {
     const tileCanvas = document.getElementById("tileCanvas");
@@ -94,11 +106,11 @@ function drawTiles() {
     tileCtx.translate(tileMargin, tileMargin);
 
     // draw canvas tiles
-    for (let i = 0; i < level + 1; i++) {
+    for (let i = 0; i < level + 1; i++) { // cycles through all the tiles and draws them once so that they stay the same color and height/ width.
         const tile = canvasTiles[i];
         tileCtx.fillStyle = tile.color.color;
         tileCtx.fillRect(tile.x * tileWidth, tile.y * tileHeight, tileWidth - 50, tileHeight - 30);
-        tileCtx.fillStyle = "white";
+        tileCtx.fillStyle = "white"; // creates text to identify each color for accessibility purposes.
         tileCtx.strokeStyle = "black";
         tileCtx.font = "16px Arial";
         tileCtx.textAlign = "center";
@@ -106,7 +118,7 @@ function drawTiles() {
         tileCtx.lineWidth = 1;
         tileCtx.strokeText(tile.color.colorname.toUpperCase(), tile.x * tileWidth + tileWidth / 2, tile.y * tileHeight + 20);
         tileCtx.fillText(tile.color.colorname.toUpperCase(), tile.x * tileWidth + tileWidth / 2, tile.y * tileHeight + 20);
-        tilesVisible[i] = tile.color.color;
+        tilesVisible[i] = tile.color.color; // loads the tile colors into an external array to cycle through for the players color.
     }
     return tilesVisible; 
 };
@@ -126,13 +138,13 @@ function drawGame() {
 
 
     drawGameCanvas(gameCtx);
-    drawTiles();
+    
 
     if (!player.playerColorSet && tilesVisible.length > 0) {
         player.playerColor =
             tilesVisible[Math.floor(Math.random() * tilesVisible.length)];
         player.playerColorSet = true;
-    }
+    } // sets the player color to one of the tiles colors.
 
 
     drawPlayer(gameCtx, player.playerPos, player.playerWidth, player.playerHeight);
@@ -140,10 +152,11 @@ function drawGame() {
     requestAnimationFrame(drawGame);
 }
 
-requestAnimationFrame(drawGame);
+drawTiles();
+requestAnimationFrame(drawGame); // constantly redraws the canvas every frame to ensure smooth movement across the screen.
 
 
-
+// function to draw the player and reference them in another function.
 function drawPlayer(gameCtx, playerPos, playerWidth, playerHeight) {
     gameCtx.fillStyle = player.playerColor;
     gameCtx.fillRect(playerPos.x, playerPos.y, playerWidth, playerHeight);
@@ -151,6 +164,7 @@ function drawPlayer(gameCtx, playerPos, playerWidth, playerHeight) {
     gameCtx.fillText("Player", playerPos.x, playerPos.y - 10);
 }
 
+// draws the game on the first load of the page.
 window.addEventListener("load", function () {
 
     drawGameCanvas(gameCtx);
@@ -164,34 +178,34 @@ window.addEventListener("load", function () {
 
 
 
-// important key presses for registering keys properly.
+// important event listeners for registering key strokes properly.
 
 document.addEventListener("keydown", function(event) {
-    keys[event.key] = true;
+    keys[event.key] = true; // adds this key to the map and sets it to true if not added, if already there it will simply set it's value to true.
     
 });
 
 document.addEventListener("keyup", function(event) {
-    keys[event.key] = false;
+    keys[event.key] = false; // sets the key's value to false when it is let go.
 });
 
 function isKeyPressed(key) {
-    return !!keys[key];
-}
+    return !!keys[key]; // checks to see if the a key is pressed, and makes sure that it is giving an absolute true/false answer by using !!
+};
 
 // functions for multiple keys ---- I know you wanted to use arrow keys as well so I'll be nice ----
 function goingUp() {
-    if (keys["w"]) {
+    if (keys["w"]) { // checks to see if the w key is pressed.
         return true;
     }
-    else if (keys["ArrowUp"]) {
+    else if (keys["ArrowUp"]) { // checks to see if the up arrow is pressed.
         return true;
     }
     else {
-        return false;
+        return false; // if neither are pressed, it will return false.
     }
-}
-function goingDown(){
+};
+function goingDown(){ // uses same logic from above to determine key presses for the other directions.
     if (keys["s"]){
         return true;
     }
@@ -201,8 +215,8 @@ function goingDown(){
     else {
         return false;
     }
-}
-function goingLeft(){
+};
+function goingLeft(){// ^^^^
     if (keys["a"]){
         return true;
     }
@@ -212,8 +226,8 @@ function goingLeft(){
     else {
         return false;
     }
-}
-function goingRight(){
+};
+function goingRight(){// ^^^^
     if (keys["d"]) {
         return true;
     }
@@ -223,27 +237,27 @@ function goingRight(){
     else {
         return false;
     }
-}
+};
 
 
-function updatePlayerPosition(gameCanvas, playerWidth, playerHeight, player) {
-    if (gameStart && !gameComplete) {
-        if (goingUp()) {
+function updatePlayerPosition(gameCanvas, playerWidth, playerHeight, player) { // function to update where the player is going.
+    if (gameStart && !gameComplete) { // checks to see if the game has started and whether the game has a completion state whether good or bad.
+        if (goingUp()) { // uses the functions above and the results they return to allow the player to move based on the X and Y axis.
             player.playerPos.y -= player.playerVelY;
         } 
-        if (goingDown()) {
+        if (goingDown()) { // ^^
             player.playerPos.y += player.playerVelY;
         } 
-        if (goingLeft()) {
+        if (goingLeft()) { // ^^
             player.playerPos.x -= player.playerVelX;
         } 
-        if (goingRight()) {
+        if (goingRight()) { // ^^
             player.playerPos.x += player.playerVelX;
         } 
-        player.playerPos.x = Math.max(0, Math.min(gameCanvas.width - playerWidth, player.playerPos.x));
-        player.playerPos.y = Math.max(0, Math.min(gameCanvas.height - playerHeight, player.playerPos.y));
+        player.playerPos.x = Math.max(0, Math.min(gameCanvas.width - playerWidth, player.playerPos.x)); // sets the player position to make sure that the player does not go out of bounds.
+        player.playerPos.y = Math.max(0, Math.min(gameCanvas.height - playerHeight, player.playerPos.y)); // ^^
     }
-}
+};
 
 
 
