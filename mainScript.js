@@ -109,57 +109,32 @@ function randColor(colors) {
    return variables.randColor(colors);
 }
 
-
+// checks if player is over the color necessary
 function plyrOvrColr(tile) {
     const cols = 4;
     const rows = 4;
     const tileWidth = (tileCanvas.width - tileMargin * 2) / cols;
     const tileHeight = (tileCanvas.height - tileMargin * 2) / rows;
 
-    const tileLeft = tileMargin + tile.x * tileWidth;
-    const tileTop = tileMargin + tile.y * tileHeight;
-    const tileRight = tileLeft + tileWidth - 50;
-    const tileBottom = tileTop + tileHeight - 30;
+    const tileLeft = tileMargin + tile.x * tileWidth; // left side of the tile
+    const tileTop = tileMargin + tile.y * tileHeight; // top side of the tile
+    const tileRight = tileLeft + tileWidth - 50; // finds the other 2 borders of the tile
+    const tileBottom = tileTop + tileHeight - 30;// ^^
 
-    const playerLeft = player.playerPos.x;
+    const playerLeft = player.playerPos.x; // left and top sides of player
     const playerTop = player.playerPos.y;
-    const playerRight = playerLeft + player.playerWidth;
+    const playerRight = playerLeft + player.playerWidth; // right and bottom sides
     const playerBottom = playerTop + player.playerHeight;
 
-    const overlaps =
+    const overlaps = // checks to see if the player sides overlap with the tiles.
         playerLeft < tileRight &&
         playerRight > tileLeft &&
         playerTop < tileBottom &&
         playerBottom > tileTop;
 
-    return player.playerColor === tile.color.color && overlaps;
+    return player.playerColor === tile.color.color && overlaps; // returns true or false depending on whether player is in a tile's space or not.
 }
-//function plyrOvrColr(tile) {
-    //const tileCanvas = document.getElementById("tileCanvas");
-    //const tileInnerWidth = tileCanvas.width - tileMargin * 2;
-    //const tileInnerHeight = tileCanvas.height - tileMargin * 2;
-    //const rows = 4;
-    //const cols = 4;
-    //const tileWidth = tileInnerWidth / cols;
-   // const tileHeight = tileInnerHeight / rows;
 
-   // if (player.playerColor == tile.color.color) {
-   //     if (player.playerPos.x > (tile.x * tileWidth) && player.playerPos.x < tileWidth - 50) {
-   //         if (player.playerPos.y > (tile.y * tileHeight) && player.playerPos.y < tileHeight - 30) {
-   //             return true;
-   //         }
-   //         else{
-   //             return false;
-   //         }
-  //      }
-  //      else {
-   //         return false;
-   //     }
-   // }
-   // else {
-   //     return false;
-  //  }
-//};
 
 function drawGameCanvas(gameCtx) { // draws the game/ player canvas on screen for less memory usage.
     gameCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
