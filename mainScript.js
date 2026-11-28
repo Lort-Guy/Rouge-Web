@@ -43,20 +43,20 @@ function timerStart() {
         timer -= 1; // decrements the timer variable
         timerText.textContent = timer; // changes the text on the timer for visible context.
 
-        if (timer === 0 && !gameComplete) {
+        if (timer === 0 && !gameComplete) { // checks to see if the timer hit 0 and the game is not complete yet.
             clearInterval(intervalTimer);
-            gameComplete = true;
+            gameComplete = true; // sets game to complete
 
-            const won = canvasTiles
-                .slice(0, level + 1)
-                .some(tile => plyrOvrColr(tile));
+            const won = canvasTiles // checks to see if the game is won.
+                .slice(0, level + 1) // creates an array of the tiles
+                .some(tile => plyrOvrColr(tile)); // stops when it reaches a tile that has the same color as the player and is the player is over it.
 
             
-            if (won) {
-                clearInterval(intervalTimer);
-                gameComplete = true;
-                upScore(1);
-                nextBoardButton.disabled = false;
+            if (won) { // checks to see if the variable above returns true to make sure the player won.
+                clearInterval(intervalTimer); // clears the timer.
+                gameComplete = true; // sets the game state to complete.
+                upScore(1); // increases the total score.
+                nextBoardButton.disabled = false; // sets the next board button to enabled to be pressed.
                 
                 alert("You Won!");
 
@@ -83,7 +83,7 @@ nextBoardButton.addEventListener("click", function(){
     timerStart();
     gameComplete = false; // sets the game completion state to false so the player can move again.
     nextBoardButton.disabled = true;
-    if (!player.playerColorSet && tilesVisible.length > 0) {
+    if (!player.playerColorSet && tilesVisible.length > 0) { // sets the player color to one of the tiles colors after cycling to a new board.
         player.playerColor = tilesVisible[Math.floor(Math.random() * tilesVisible.length)];
         player.playerColorSet = true;
     };
@@ -101,7 +101,7 @@ startButton.addEventListener("click", function(){
     if (!player.playerColorSet && tilesVisible.length > 0) {
         player.playerColor = tilesVisible[Math.floor(Math.random() * tilesVisible.length)];
         player.playerColorSet = true;
-    };
+    };// sets the player color to one of the tiles colors after pressing the start button to get the correct color array.
 });
 
 // creating a local function for the randcolors from Variables.js
@@ -222,7 +222,7 @@ function drawGame() {
 }
 
 drawTiles();
-if (!player.playerColorSet && tilesVisible.length > 0) {
+if (!player.playerColorSet && tilesVisible.length > 0) { 
     player.playerColor =
     tilesVisible[Math.floor(Math.random() * tilesVisible.length)];
     player.playerColorSet = true;
