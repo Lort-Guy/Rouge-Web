@@ -42,3 +42,15 @@ body {
 #timer {
 	translate: 88% -130%;
 }
+
+.score {
+	translate: 88% -130%;
+	font-weight: bold;
+	font-size: xx-large;
+	color: blue;
+}
+
+#scoreText{
+	translate: 89% -130%;
+	color: black;
+}

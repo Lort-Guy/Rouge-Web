@@ -19,8 +19,8 @@ var gameStart = false;
 var gameComplete = false;
 var timer = 10;
 const timerText = document.getElementById("timer");
-// CREATE SCORE VARIABLE.
-// CREATE REFERENCE TO SCORE TEXT FROM INDEX.
+var score = 0;
+const scoreText = document.getElementById("scoreText");
 
 // declares the player
 var player = variables.player;
@@ -30,16 +30,16 @@ var canvasTiles = variables.canvasTiles;
 
 // Timer Function
 function timerStart() {
-    const intervalTimer = setInterval(() => {
-        timer -= 1;
-        timerText.textContent = timer;
+    const intervalTimer = setInterval(() => { // creates an interval variable to be referenced later.
+        timer -= 1; // decrements the timer variable
+        timerText.textContent = timer; // changes the text on the timer for visible context.
 
-        if (timer == 0) {
-            clearInterval(intervalTimer);
-            gameComplete = true;
-            alert("TIMER IS UP!! YOU FAILED, TRY AGAIN!");
+        if (timer == 0 && timerText.textContent === "0") {
+            clearInterval(intervalTimer); // clears the timer once it hits zero.
+            gameComplete = true; // sets the game complete variable to true to stop the player from moving.
+            alert("TIMER IS UP!! YOU FAILED, TRY AGAIN!"); // tells the player they lost the round and have to try again from the beginning.
         }
-    }, 1000);
+    }, 1000); // set to a 1 sec interval, 1000 ms.
 };
 
 // next board button
@@ -70,10 +70,10 @@ function randColor(colors) {
 function drawGameCanvas(gameCtx) { // draws the game/ player canvas on screen for less memory usage.
     gameCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
    
-    gameCanvas.style.backgroundColor = "transparent";
-    gameCanvas.style.position = "absolute";
-    gameCanvas.style.top = "75%";
-    gameCanvas.style.left = "50%";
+    gameCanvas.style.backgroundColor = "transparent"; // transparent background since the webpage is white.
+    gameCanvas.style.position = "absolute"; 
+    gameCanvas.style.top = "75%"; // moves canvas to a lower part of the page.
+    gameCanvas.style.left = "50%"; // centers the canvas on the x axis.
     gameCanvas.style.transform = "translate(-50%, -50%)";
     gameCanvas.width = window.innerWidth/1.5;
     gameCanvas.height = window.innerHeight/1.5;
@@ -84,8 +84,8 @@ function drawTileCanvas(tileCtx) { // draws the tile canvas on screen.
     tileCtx.clearRect(0, 0, tileCanvas.width, tileCanvas.height);
     tileCanvas.style.border = "5px solid blue";
     tileCanvas.style.position = "absolute";
-    tileCanvas.style.top = "75%";
-    tileCanvas.style.left = "50%";
+    tileCanvas.style.top = "75%"; // ^^
+    tileCanvas.style.left = "50%"; // ^^
     tileCanvas.style.transform = "translate(-50%, -50%)";
     tileCanvas.width = window.innerWidth / 1.5;
     tileCanvas.height = window.innerHeight / 1.5;
