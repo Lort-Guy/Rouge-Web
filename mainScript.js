@@ -22,6 +22,7 @@ const timerText = document.getElementById("timer");
 var score = 0;
 const scoreText = document.getElementById("scoreText");
 
+
 // declares the player
 var player = variables.player;
 // declares the canvas tiles 
@@ -35,26 +36,57 @@ function upScore(amount) {
 
 
 
+
 // Timer Function
 function timerStart() {
     const intervalTimer = setInterval(() => { // creates an interval variable to be referenced later.
         timer -= 1; // decrements the timer variable
         timerText.textContent = timer; // changes the text on the timer for visible context.
 
-        if (timer == 0 && timerText.textContent === "0") {
-            clearInterval(intervalTimer); // clears the timer once it hits zero.
-            gameComplete = true; // sets the game complete variable to true to stop the player from moving.
-            alert("TIMER IS UP!! YOU FAILED, TRY AGAIN!"); // tells the player they lost the round and have to try again from the beginning.
-        }
+        if (timer === 0 && !gameComplete) {
+            clearInterval(intervalTimer);
+            gameComplete = true;
+
+            const won = canvasTiles
+                .slice(0, level + 1)
+                .some(tile => plyrOvrColr(tile));
+
+            
+            if (won) {
+                clearInterval(intervalTimer);
+                gameComplete = true;
+                upScore(1);
+                nextBoardButton.disabled = false;
+                
+                alert("You Won!");
+
+            }
+            else {
+                clearInterval(intervalTimer); // clears the timer once it hits zero.
+                gameComplete = true; // sets the game complete variable to true to stop the player from moving.
+                
+                alert("Round Lost!")
+            }
+        };
+            
+       
+
+        
     }, 1000); // set to a 1 sec interval, 1000 ms.
 };
 
 // next board button
 nextBoardButton.addEventListener("click", function(){
     randomizeTileColors(); // re-randomizes the tiles to be a different color.
+    player.playerColorSet = false;
     timer = 10; // resets the timer before restarting the timer function.
     timerStart();
     gameComplete = false; // sets the game completion state to false so the player can move again.
+    nextBoardButton.disabled = true;
+    if (!player.playerColorSet && tilesVisible.length > 0) {
+        player.playerColor = tilesVisible[Math.floor(Math.random() * tilesVisible.length)];
+        player.playerColorSet = true;
+    };
 });
 
 
@@ -65,6 +97,11 @@ startButton.addEventListener("click", function(){
     startButton.setAttribute("disabled", "true") // disabled the start button after pressing it, so it can't get glitched out.
     timerStart(); // starts the timer function above.
     randomizeTileColors();
+    player.playerColorSet = false;
+    if (!player.playerColorSet && tilesVisible.length > 0) {
+        player.playerColor = tilesVisible[Math.floor(Math.random() * tilesVisible.length)];
+        player.playerColorSet = true;
+    };
 });
 
 // creating a local function for the randcolors from Variables.js
@@ -73,6 +110,56 @@ function randColor(colors) {
 }
 
 
+function plyrOvrColr(tile) {
+    const cols = 4;
+    const rows = 4;
+    const tileWidth = (tileCanvas.width - tileMargin * 2) / cols;
+    const tileHeight = (tileCanvas.height - tileMargin * 2) / rows;
+
+    const tileLeft = tileMargin + tile.x * tileWidth;
+    const tileTop = tileMargin + tile.y * tileHeight;
+    const tileRight = tileLeft + tileWidth - 50;
+    const tileBottom = tileTop + tileHeight - 30;
+
+    const playerLeft = player.playerPos.x;
+    const playerTop = player.playerPos.y;
+    const playerRight = playerLeft + player.playerWidth;
+    const playerBottom = playerTop + player.playerHeight;
+
+    const overlaps =
+        playerLeft < tileRight &&
+        playerRight > tileLeft &&
+        playerTop < tileBottom &&
+        playerBottom > tileTop;
+
+    return player.playerColor === tile.color.color && overlaps;
+}
+//function plyrOvrColr(tile) {
+    //const tileCanvas = document.getElementById("tileCanvas");
+    //const tileInnerWidth = tileCanvas.width - tileMargin * 2;
+    //const tileInnerHeight = tileCanvas.height - tileMargin * 2;
+    //const rows = 4;
+    //const cols = 4;
+    //const tileWidth = tileInnerWidth / cols;
+   // const tileHeight = tileInnerHeight / rows;
+
+   // if (player.playerColor == tile.color.color) {
+   //     if (player.playerPos.x > (tile.x * tileWidth) && player.playerPos.x < tileWidth - 50) {
+   //         if (player.playerPos.y > (tile.y * tileHeight) && player.playerPos.y < tileHeight - 30) {
+   //             return true;
+   //         }
+   //         else{
+   //             return false;
+   //         }
+  //      }
+  //      else {
+   //         return false;
+   //     }
+   // }
+   // else {
+   //     return false;
+  //  }
+//};
 
 function drawGameCanvas(gameCtx) { // draws the game/ player canvas on screen for less memory usage.
     gameCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
@@ -130,6 +217,7 @@ function drawTiles() {
         tileCtx.fillText(tile.color.colorname.toUpperCase(), tile.x * tileWidth + tileWidth / 2, tile.y * tileHeight + 20);
         tilesVisible[i] = tile.color.color; // loads the tile colors into an external array to cycle through for the players color.
     }
+    
     return tilesVisible; 
 };
 
@@ -150,11 +238,7 @@ function drawGame() {
     drawGameCanvas(gameCtx);
     
 
-    if (!player.playerColorSet && tilesVisible.length > 0) {
-        player.playerColor =
-            tilesVisible[Math.floor(Math.random() * tilesVisible.length)];
-        player.playerColorSet = true;
-    } // sets the player color to one of the tiles colors.
+   
 
 
     drawPlayer(gameCtx, player.playerPos, player.playerWidth, player.playerHeight);
@@ -163,6 +247,11 @@ function drawGame() {
 }
 
 drawTiles();
+if (!player.playerColorSet && tilesVisible.length > 0) {
+    player.playerColor =
+    tilesVisible[Math.floor(Math.random() * tilesVisible.length)];
+    player.playerColorSet = true;
+}; // sets the player color to one of the tiles colors.
 requestAnimationFrame(drawGame); // constantly redraws the canvas every frame to ensure smooth movement across the screen.
 
 
