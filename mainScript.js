@@ -27,6 +27,13 @@ var player = variables.player;
 // declares the canvas tiles 
 var canvasTiles = variables.canvasTiles;
 
+// Scoring function
+function upScore(amount) {
+    score += amount;
+    scoreText.textContent = score;
+};
+
+
 
 // Timer Function
 function timerStart() {
