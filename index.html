@@ -8,30 +8,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Learn the ways of the Rouge.">
     <link rel="stylesheet" href="style.css">
-    
+
 </head>
+
 <body>
     <div id="startMenu">
         <h1>Welcome to Rouge!</h1>
         <h2> The Ultimate Hiding Game!</h2>
-        <p>The aim of the game is to hide in the correct colored square as your player character. (remember to hide your name too!)</p>
+        <p>The aim of the game is to hide in the correct colored square as your player character. (remember to hide your
+            name too!)</p>
         <p>The controls consist of either (W,A,S,D) or the Arrow keys!</p>
         <p>Enjoy!</p>
         <button type="button" id="startButton">Start!</button>
-    </div>    
+    </div>
     <div>
         <button type="button" id="nextBoardButton" disabled="true">Next Board!</button>
         <h1 id="timer">TIMER</h1>
         <h2 class="score">Score:</h2>
         <h2 class="score" id="scoreText">Nil</h2>
-        
+
     </div>
 
     <canvas id="tileCanvas" width="500" height="500"></canvas>
-    
+
     <canvas id="gameCanvas" width="500" height="500"></canvas>
-    
-    
+
+
     <script type="module" src="variables.js"></script>
     <script type="module" src="mainScript.js"></script>
 </body>

@@ -51,13 +51,13 @@ function timerStart() {
                 .slice(0, level + 1) // creates an array of the tiles
                 .some(tile => plyrOvrColr(tile)); // stops when it reaches a tile that has the same color as the player and is the player is over it.
 
-            
+
             if (won) { // checks to see if the variable above returns true to make sure the player won.
                 clearInterval(intervalTimer); // clears the timer.
                 gameComplete = true; // sets the game state to complete.
                 upScore(1); // increases the total score.
                 nextBoardButton.disabled = false; // sets the next board button to enabled to be pressed.
-                
+
                 alert("You Won!");
 
             }
@@ -65,19 +65,19 @@ function timerStart() {
                 clearInterval(intervalTimer); // clears the timer once it hits zero.
                 gameComplete = true; // sets the game complete variable to true to stop the player from moving.
                 startButton.disabled = false; // re-enables the start button to be pressed again.
-               
-                alert("Round Lost!")
+
+                alert("Round Lost! Try Again!");
             }
         };
-            
-       
 
-        
+
+
+
     }, 1000); // set to a 1 sec interval, 1000 ms.
 };
 
 // next board button
-nextBoardButton.addEventListener("click", function(){
+nextBoardButton.addEventListener("click", function () {
     randomizeTileColors(); // re-randomizes the tiles to be a different color.
     player.playerColorSet = false;
     timer = 10; // resets the timer before restarting the timer function.
@@ -92,7 +92,7 @@ nextBoardButton.addEventListener("click", function(){
 
 
 // Start button 
-startButton.addEventListener("click", function(){
+startButton.addEventListener("click", function () {
     score = 0; // resets the score to 0 for a new game.
     scoreText.textContent = score; // updates the score text to reflect the new score.
     timer = 10; // resets the timer before restarting the timer function.
@@ -112,7 +112,7 @@ startButton.addEventListener("click", function(){
 
 // creating a local function for the randcolors from Variables.js
 function randColor(colors) {
-   return variables.randColor(colors);
+    return variables.randColor(colors);
 }
 
 // checks if player is over the color necessary
@@ -144,15 +144,15 @@ function plyrOvrColr(tile) {
 
 function drawGameCanvas(gameCtx) { // draws the game/ player canvas on screen for less memory usage.
     gameCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
-   
+
     gameCanvas.style.backgroundColor = "transparent"; // transparent background since the webpage is white.
-    gameCanvas.style.position = "absolute"; 
+    gameCanvas.style.position = "absolute";
     gameCanvas.style.top = "75%"; // moves canvas to a lower part of the page.
     gameCanvas.style.left = "50%"; // centers the canvas on the x axis.
     gameCanvas.style.transform = "translate(-50%, -50%)";
-    gameCanvas.width = window.innerWidth/1.5;
-    gameCanvas.height = window.innerHeight/1.5;
-    
+    gameCanvas.width = window.innerWidth / 1.5;
+    gameCanvas.height = window.innerHeight / 1.5;
+
 }
 
 function drawTileCanvas(tileCtx) { // draws the tile canvas on screen.
@@ -198,16 +198,16 @@ function drawTiles() {
         tileCtx.fillText(tile.color.colorname.toUpperCase(), tile.x * tileWidth + tileWidth / 2, tile.y * tileHeight + 20);
         tilesVisible[i] = tile.color.color; // loads the tile colors into an external array to cycle through for the players color.
     }
-    
-    return tilesVisible; 
+
+    return tilesVisible;
 };
 
 function randomizeTileColors() {
-  canvasTiles.forEach(tile => {
-    tile.color = randColor(variables.colors);
-  });
+    canvasTiles.forEach(tile => {
+        tile.color = randColor(variables.colors);
+    });
 
-  drawTiles(); // redraws the tiles to another color, also redraws the player to another color as well.
+    drawTiles(); // redraws the tiles to another color, also redraws the player to another color as well.
 }
 
 
@@ -217,9 +217,9 @@ function drawGame() {
 
 
     drawGameCanvas(gameCtx);
-    
 
-   
+
+
 
 
     drawPlayer(gameCtx, player.playerPos, player.playerWidth, player.playerHeight);
@@ -228,9 +228,9 @@ function drawGame() {
 }
 
 drawTiles();
-if (!player.playerColorSet && tilesVisible.length > 0) { 
+if (!player.playerColorSet && tilesVisible.length > 0) {
     player.playerColor =
-    tilesVisible[Math.floor(Math.random() * tilesVisible.length)];
+        tilesVisible[Math.floor(Math.random() * tilesVisible.length)];
     player.playerColorSet = true;
 }; // sets the player color to one of the tiles colors.
 requestAnimationFrame(drawGame); // constantly redraws the canvas every frame to ensure smooth movement across the screen.
@@ -260,12 +260,12 @@ window.addEventListener("load", function () {
 
 // important event listeners for registering key strokes properly.
 
-document.addEventListener("keydown", function(event) {
+document.addEventListener("keydown", function (event) {
     keys[event.key] = true; // adds this key to the map and sets it to true if not added, if already there it will simply set it's value to true.
-    
+
 });
 
-document.addEventListener("keyup", function(event) {
+document.addEventListener("keyup", function (event) {
     keys[event.key] = false; // sets the key's value to false when it is let go.
 });
 
@@ -285,29 +285,29 @@ function goingUp() {
         return false; // if neither are pressed, it will return false.
     }
 };
-function goingDown(){ // uses same logic from above to determine key presses for the other directions.
-    if (keys["s"]){
+function goingDown() { // uses same logic from above to determine key presses for the other directions.
+    if (keys["s"]) {
         return true;
     }
-    else if (keys["ArrowDown"]){
-        return true;
-    }
-    else {
-        return false;
-    }
-};
-function goingLeft(){// ^^^^
-    if (keys["a"]){
-        return true;
-    }
-    else if (keys["ArrowLeft"]){
+    else if (keys["ArrowDown"]) {
         return true;
     }
     else {
         return false;
     }
 };
-function goingRight(){// ^^^^
+function goingLeft() {// ^^^^
+    if (keys["a"]) {
+        return true;
+    }
+    else if (keys["ArrowLeft"]) {
+        return true;
+    }
+    else {
+        return false;
+    }
+};
+function goingRight() {// ^^^^
     if (keys["d"]) {
         return true;
     }
@@ -324,16 +324,16 @@ function updatePlayerPosition(gameCanvas, playerWidth, playerHeight, player) { /
     if (gameStart && !gameComplete) { // checks to see if the game has started and whether the game has a completion state whether good or bad.
         if (goingUp()) { // uses the functions above and the results they return to allow the player to move based on the X and Y axis.
             player.playerPos.y -= player.playerVelY;
-        } 
+        }
         if (goingDown()) { // ^^
             player.playerPos.y += player.playerVelY;
-        } 
+        }
         if (goingLeft()) { // ^^
             player.playerPos.x -= player.playerVelX;
-        } 
+        }
         if (goingRight()) { // ^^
             player.playerPos.x += player.playerVelX;
-        } 
+        }
         player.playerPos.x = Math.max(0, Math.min(gameCanvas.width - playerWidth, player.playerPos.x)); // sets the player position to make sure that the player does not go out of bounds.
         player.playerPos.y = Math.max(0, Math.min(gameCanvas.height - playerHeight, player.playerPos.y)); // ^^
     }
