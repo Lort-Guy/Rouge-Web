@@ -55,15 +55,3 @@ body {
 	color: black;
 }
 
-#roundWon {
-	translate: 81% -170%;
-	transform: scale(2,2);
-	
-}
-
-
-#roundLost {
-	translate: 80% -330%;
-	transform: scale(2,2);
-
-}
