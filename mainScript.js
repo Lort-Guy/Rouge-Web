@@ -64,7 +64,8 @@ function timerStart() {
             else {
                 clearInterval(intervalTimer); // clears the timer once it hits zero.
                 gameComplete = true; // sets the game complete variable to true to stop the player from moving.
-                
+                startButton.disabled = false; // re-enables the start button to be pressed again.
+               
                 alert("Round Lost!")
             }
         };
@@ -92,6 +93,11 @@ nextBoardButton.addEventListener("click", function(){
 
 // Start button 
 startButton.addEventListener("click", function(){
+    score = 0; // resets the score to 0 for a new game.
+    scoreText.textContent = score; // updates the score text to reflect the new score.
+    timer = 10; // resets the timer before restarting the timer function.
+    gameComplete = false; // sets the game completion state to false so the player can move again.
+    nextBoardButton.disabled = true;
     timerText.textContent = timer;
     gameStart = true; // sets a start variable true to later set the movement locked or unlocked based on this.
     startButton.setAttribute("disabled", "true") // disabled the start button after pressing it, so it can't get glitched out.
