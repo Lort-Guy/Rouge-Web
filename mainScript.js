@@ -39,6 +39,8 @@ function upScore(amount) {
 
 // Timer Function
 function timerStart() {
+    const tauntURL ="https://genr8rs.com/api/Content/Fun/GameTauntGenerator?genr8rsUserId=1791925707.95756ace9dcbe9c46&_sInsultLevel=polite";
+   
     const intervalTimer = setInterval(() => { // creates an interval variable to be referenced later.
         timer -= 1; // decrements the timer variable
         timerText.textContent = timer; // changes the text on the timer for visible context.
@@ -62,11 +64,31 @@ function timerStart() {
 
             }
             else {
+                // USE OF PROMISES TO FETCH A TAUNT FROM THE API AND DISPLAY IT IN AN ALERT BOX.
+                function fetchTaunt() { // creates a function to fetch a taunt from the API.
+                    return fetch(tauntURL) 
+                        .then(response => { // checks to see if the response is ok, if not it throws an error.
+                            if (!response.ok) {
+                                throw new Error("Network response was not ok");
+                            }
+                            return response.json(); // parses the response as JSON and returns it.
+                        });
+                };
+
                 clearInterval(intervalTimer); // clears the timer once it hits zero.
                 gameComplete = true; // sets the game complete variable to true to stop the player from moving.
                 startButton.disabled = false; // re-enables the start button to be pressed again.
-
-                alert("Round Lost! Try Again!");
+                fetchTaunt() // fetches a taunt from the API and displays it in an alert box.
+                .then(taunt => {
+                    let tauntArray = taunt._sResult; // stores the taunt in a variable for later use.
+                    console.log(tauntArray); // logs the taunt to the console for debugging purposes.
+                    alert(tauntArray + "\nYou Lost! TRY AGAIN!!"); // displays the taunt in an alert box along with a message to try again.
+                })
+                .catch(error => { // catches any errors that may occur during the fetch and logs them to the console.
+                    console.error("Error fetching taunt:", error); // logs the error to the console for debugging purposes.
+                    alert("You Lost! TRY AGAIN!!"); 
+                });
+                
             }
         };
 
@@ -192,7 +214,6 @@ function drawTiles() {
         tileCtx.strokeStyle = "black";
         tileCtx.font = "16px Arial";
         tileCtx.textAlign = "center";
-        tileCtx.textBaseline = "center";
         tileCtx.lineWidth = 1;
         tileCtx.strokeText(tile.color.colorname.toUpperCase(), tile.x * tileWidth + tileWidth / 2, tile.y * tileHeight + 20);
         tileCtx.fillText(tile.color.colorname.toUpperCase(), tile.x * tileWidth + tileWidth / 2, tile.y * tileHeight + 20);
