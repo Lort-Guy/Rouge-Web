@@ -1,14 +1,24 @@
+:root { 
+	@font-face {
+		font-family: "Simply Rounded";
+		src: url("fonts/SimplyRounded.ttf");
+	}
+		font-family: "Simply Rounded", sans-serif;
+}
+
+
 p {
 
-	color: blue;
+	color: rgb(34, 34, 99);
 }
 
 #startMenu {
-	outline: 5px ridge blue;
-	display: block;
+	outline: 5px ridge rgb(34, 34, 99);
+	background-color: rgb(255, 255, 255);
 	opacity: 100;
 	margin-bottom: auto;
-
+	
+	
 }
 
 #startMenu>h1 {
@@ -22,6 +32,13 @@ p {
 	margin-right: 10px;
 
 }
+#welcomeText {
+	display: flex;
+	font-size: xx-large;
+	font-weight: bold;
+	color: Black;
+	justify-content: center;
+}
 
 #nextBoardButton {
 	padding: 10px;
@@ -29,16 +46,33 @@ p {
 	margin-left: 40px;
 	outline: 4px ridge black;
 	transform: scale(1.5, 1.5);
+	background-color: rgb(34, 34, 99);
+	color: white;
+	font-family: "Simply Rounded", sans-serif;
+}
+#nextBoardButton:hover {
+	background-color: rgb(86, 86, 175);
+	color: white;
+	cursor: pointer;
 }
 
 #startButton {
 	padding: 10px;
 	transform: scale(1.5, 1.5);
 	translate: 1900% -150%;
+	background-color: rgb(34, 34, 99);
+	color: white;
+	font-family: "Simply Rounded", sans-serif;
+}
+
+#startButton:hover {
+	background-color: rgb(86, 86, 175);
+	color: white;
+	cursor: pointer;
 }
 
 body {
-	background-color: rgb(255, 255, 245);
+	background-color: rgb(147, 148, 185);
 }
 
 #timer {
@@ -49,7 +83,8 @@ body {
 	translate: 88% -130%;
 	font-weight: bold;
 	font-size: xx-large;
-	color: blue;
+	color: rgb(86, 86, 175);
+	
 }
 
 #scoreText {

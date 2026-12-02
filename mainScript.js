@@ -39,8 +39,8 @@ function upScore(amount) {
 
 // Timer Function
 function timerStart() {
-    const tauntURL ="https://genr8rs.com/api/Content/Fun/GameTauntGenerator?genr8rsUserId=1791925707.95756ace9dcbe9c46&_sInsultLevel=polite";
-   
+    const tauntURL = "https://genr8rs.com/api/Content/Fun/GameTauntGenerator?genr8rsUserId=1791925707.95756ace9dcbe9c46&_sInsultLevel=polite";
+
     const intervalTimer = setInterval(() => { // creates an interval variable to be referenced later.
         timer -= 1; // decrements the timer variable
         timerText.textContent = timer; // changes the text on the timer for visible context.
@@ -66,7 +66,7 @@ function timerStart() {
             else {
                 // USE OF PROMISES TO FETCH A TAUNT FROM THE API AND DISPLAY IT IN AN ALERT BOX.
                 function fetchTaunt() { // creates a function to fetch a taunt from the API.
-                    return fetch(tauntURL) 
+                    return fetch(tauntURL)
                         .then(response => { // checks to see if the response is ok, if not it throws an error.
                             if (!response.ok) {
                                 throw new Error("Network response was not ok");
@@ -79,16 +79,16 @@ function timerStart() {
                 gameComplete = true; // sets the game complete variable to true to stop the player from moving.
                 startButton.disabled = false; // re-enables the start button to be pressed again.
                 fetchTaunt() // fetches a taunt from the API and displays it in an alert box.
-                .then(taunt => {
-                    let tauntArray = taunt._sResult; // stores the taunt in a variable for later use.
-                    console.log(tauntArray); // logs the taunt to the console for debugging purposes.
-                    alert(tauntArray + "\nYou Lost! TRY AGAIN!!"); // displays the taunt in an alert box along with a message to try again.
-                })
-                .catch(error => { // catches any errors that may occur during the fetch and logs them to the console.
-                    console.error("Error fetching taunt:", error); // logs the error to the console for debugging purposes.
-                    alert("You Lost! TRY AGAIN!!"); 
-                });
-                
+                    .then(taunt => {
+                        let tauntArray = taunt._sResult; // stores the taunt in a variable for later use.
+                        console.log(tauntArray); // logs the taunt to the console for debugging purposes.
+                        alert(tauntArray + "\nYou Lost! TRY AGAIN!!"); // displays the taunt in an alert box along with a message to try again.
+                    })
+                    .catch(error => { // catches any errors that may occur during the fetch and logs them to the console.
+                        console.error("Error fetching taunt:", error); // logs the error to the console for debugging purposes.
+                        alert("You Lost! TRY AGAIN!!");
+                    });
+
             }
         };
 
@@ -179,7 +179,8 @@ function drawGameCanvas(gameCtx) { // draws the game/ player canvas on screen fo
 
 function drawTileCanvas(tileCtx) { // draws the tile canvas on screen.
     tileCtx.clearRect(0, 0, tileCanvas.width, tileCanvas.height);
-    tileCanvas.style.border = "5px solid blue";
+    tileCanvas.style.backgroundColor = "white"; // transparent background since the webpage is white.
+    tileCanvas.style.border = "5px solid rgb(34, 34, 99)";
     tileCanvas.style.position = "absolute";
     tileCanvas.style.top = "75%"; // ^^
     tileCanvas.style.left = "50%"; // ^^
@@ -260,9 +261,10 @@ requestAnimationFrame(drawGame); // constantly redraws the canvas every frame to
 // function to draw the player and reference them in another function.
 function drawPlayer(gameCtx, playerPos, playerWidth, playerHeight) {
     gameCtx.fillStyle = player.playerColor;
+    gameCtx.font = "16px Simply Rounded";
     gameCtx.fillRect(playerPos.x, playerPos.y, playerWidth, playerHeight);
-    // add an alt tag to the player for accessibility
-    gameCtx.fillText("Player", playerPos.x, playerPos.y - 10);
+   
+    gameCtx.fillText("Player", playerPos.x, playerPos.y - 10); // adds text above the player to identify them for accessibility purposes.
 }
 
 // draws the game on the first load of the page.
