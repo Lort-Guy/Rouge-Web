@@ -47,7 +47,7 @@ p {
 	outline: 4px ridge black;
 	transform: scale(1.5, 1.5);
 	background-color: rgb(34, 34, 99);
-	color: white;
+	color: rgb(216, 242, 252);
 	font-family: "Simply Rounded", sans-serif;
 }
 #nextBoardButton:hover {
@@ -56,12 +56,18 @@ p {
 	cursor: pointer;
 }
 
+#nextBoardButton:disabled {
+	background-color: rgb(23, 23, 66);
+	color: rgb(255, 255, 255);
+	cursor: not-allowed;
+}
+
 #startButton {
 	padding: 10px;
 	transform: scale(1.5, 1.5);
 	translate: 1900% -150%;
 	background-color: rgb(34, 34, 99);
-	color: white;
+	color: rgb(216, 242, 252);
 	font-family: "Simply Rounded", sans-serif;
 }
 
@@ -69,6 +75,12 @@ p {
 	background-color: rgb(86, 86, 175);
 	color: white;
 	cursor: pointer;
+}
+
+#startButton:disabled {
+	background-color: rgb(23, 23, 66);
+	color: rgb(255, 255, 255);
+	cursor: not-allowed;
 }
 
 body {
