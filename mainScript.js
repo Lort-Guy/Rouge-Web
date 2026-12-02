@@ -213,7 +213,7 @@ function drawTiles() {
         tileCtx.fillRect(tile.x * tileWidth, tile.y * tileHeight, tileWidth - 50, tileHeight - 30);
         tileCtx.fillStyle = "white"; // creates text to identify each color for accessibility purposes.
         tileCtx.strokeStyle = "black";
-        tileCtx.font = "16px Simply Rounded";
+        tileCtx.font = "16px Simply-Rounded";
         tileCtx.textAlign = "center";
         tileCtx.lineWidth = 1;
         tileCtx.strokeText(tile.color.colorname.toUpperCase(), tile.x * tileWidth + tileWidth / 2, tile.y * tileHeight + 20);
@@ -261,7 +261,7 @@ requestAnimationFrame(drawGame); // constantly redraws the canvas every frame to
 // function to draw the player and reference them in another function.
 function drawPlayer(gameCtx, playerPos, playerWidth, playerHeight) {
     gameCtx.fillStyle = player.playerColor;
-    gameCtx.font = "16px Simply Rounded";
+    gameCtx.font = "16px Simply-Rounded";
     gameCtx.fillRect(playerPos.x, playerPos.y, playerWidth, playerHeight);
    
     gameCtx.fillText("Player", playerPos.x, playerPos.y - 10); // adds text above the player to identify them for accessibility purposes.

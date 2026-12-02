@@ -1,9 +1,13 @@
-:root { 
-	@font-face {
-		font-family: "Simply Rounded";
-		src: url("fonts/SimplyRounded.ttf");
+@font-face {
+		font-family: "Simply-Rounded";
+		src: url("/fonts/SimplyRounded.woff2");
+		format("woff2");
 	}
-		font-family: "Simply Rounded", sans-serif;
+
+
+:root { 
+
+		font-family: "Simply-Rounded", sans-serif;
 }
 
 
@@ -48,7 +52,7 @@ p {
 	transform: scale(1.5, 1.5);
 	background-color: rgb(34, 34, 99);
 	color: rgb(216, 242, 252);
-	font-family: "Simply Rounded", sans-serif;
+	font-family: "Simply-Rounded", sans-serif;
 }
 #nextBoardButton:hover {
 	background-color: rgb(86, 86, 175);
@@ -68,7 +72,7 @@ p {
 	translate: 1900% -150%;
 	background-color: rgb(34, 34, 99);
 	color: rgb(216, 242, 252);
-	font-family: "Simply Rounded", sans-serif;
+	font-family: "Simply-Rounded", sans-serif;
 }
 
 #startButton:hover {
