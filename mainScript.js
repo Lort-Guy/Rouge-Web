@@ -1,7 +1,7 @@
 // Javascript File Start
 "use strict";
 
-// importing variables that I didn't want to put all in one file.
+// importing variables/objects that I didn't want to put all in one file.
 import variables from "./variables.js";
 
 // creates an array for key stroke storage.
@@ -23,9 +23,9 @@ var score = 0;
 const scoreText = document.getElementById("scoreText");
 
 
-// declares the player
+// declares the player object from the variables.js file for easy access to the player properties.
 var player = variables.player;
-// declares the canvas tiles 
+// declares the canvas tiles from the variables.js file for easy access to the tile properties.
 var canvasTiles = variables.canvasTiles;
 
 // Scoring function
